@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>OmniMart — Infinite Aisle | Next-Gen Ecom</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #fefbf8;
+      color: #191c26;
+      scroll-behavior: smooth;
+    }
+
+    :root {
+      --omni-deep: #0a2540;
+      --omni-vibrant: #e07a2c;
+      --omni-soft: #eef2f5;
+      --shadow-sm: 0 12px 28px -8px rgba(0, 0, 0, 0.06);
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    /* header */
+    .site-header {
+      background: rgba(255, 255, 245, 0.96);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid #f0e5dc;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      padding: 1rem 0;
+      gap: 1.2rem;
+    }
+
+    .logo {
+      font-size: 2rem;
+      font-weight: 800;
+      background: linear-gradient(125deg, #0a2540 30%, #e07a2c 90%);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      letter-spacing: -0.02em;
+    }
+
+    .logo span {
+      font-size: 0.7rem;
+      background: #f0e5dc;
+      padding: 2px 9px;
+      border-radius: 40px;
+      margin-left: 8px;
+      font-weight: 500;
+      color: #b45f2b;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 500;
+      color: #2f384b;
+      transition: 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: #e07a2c;
+    }
+
+    .cart-icon {
+      background: #ede6df;
+      padding: 7px 18px;
+      border-radius: 60px;
+      font-weight: 600;
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    /* hero split - unique image */
+    .hero {
+      padding: 3.5rem 0 3rem;
+      background: radial-gradient(ellipse at 80% 20%, rgba(224,122,44,0.03), #fef8f0);
+    }
+
+    .hero-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2.8rem;
+      align-items: center;
+    }
+
+    .hero-content {
+      flex: 1.2;
+    }
+
+    .hero-badge {
+      background: #fae9dd;
+      color: #c3611f;
+      display: inline-block;
+      padding: 5px 15px;
+      border-radius: 100px;
+      font-weight: 700;
+      font-size: 0.75rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero-content h1 {
+      font-size: 3.6rem;
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.2rem;
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, #0f3b5c, #e07a2c);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero-desc {
+      font-size: 1.15rem;
+      color: #4d556b;
+      max-width: 90%;
+      margin-bottom: 2rem;
+    }
+
+    .btn-primary {
+      background: #0a2540;
+      border: none;
+      padding: 0.9rem 2rem;
+      border-radius: 60px;
+      font-weight: 700;
+      color: white;
+      cursor: pointer;
+      transition: 0.2s;
+      box-shadow: 0 6px 14px rgba(10,37,64,0.15);
+    }
+
+    .btn-primary:hover {
+      background: #e07a2c;
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid #cfc8c0;
+      padding: 0.9rem 1.9rem;
+      border-radius: 60px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .btn-outline:hover {
+      border-color: #e07a2c;
+      color: #e07a2c;
+    }
+
+    .hero-image-box {
+      flex: 1;
+      background: #fbefe4;
+      border-radius: 48px;
+      padding: 0.8rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .hero-image-box img {
+      width: 100%;
+      border-radius: 40px;
+      display: block;
+      aspect-ratio: 4/3;
+      object-fit: cover;
+    }
+
+    /* categories — each category gets unique stock image */
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      margin: 3rem 0 1.2rem;
+    }
+
+    .section-header h2 {
+      font-size: 1.9rem;
+      font-weight: 700;
+    }
+
+    .section-header p {
+      color: #e07a2c;
+      font-weight: 500;
+    }
+
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1.8rem;
+      margin: 1.5rem 0 3rem;
+    }
+
+    .category-card {
+      background: white;
+      border-radius: 28px;
+      padding: 1.6rem 0.8rem;
+      text-align: center;
+      transition: all 0.2s;
+      border: 1px solid #f2e4da;
+      cursor: pointer;
+    }
+
+    .category-card:hover {
+      transform: translateY(-5px);
+      border-color: #e6cfbf;
+      box-shadow: 0 20px 28px -12px rgba(0,0,0,0.08);
+    }
+
+    .cat-img {
+      width: 85px;
+      height: 85px;
+      margin: 0 auto 1rem;
+      border-radius: 50%;
+      overflow: hidden;
+      background: #fef3ea;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cat-img img {
+      width: 65px;
+      height: 65px;
+      object-fit: contain;
+    }
+
+    /* products grid - 6 UNIQUE product images (every image distinct) */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 2rem;
+      margin: 2rem 0 3rem;
+    }
+
+    .product-card {
+      background: #ffffff;
+      border-radius: 32px;
+      overflow: hidden;
+      transition: 0.25s ease;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+      border: 1px solid #efe2d8;
+    }
+
+    .product-card:hover {
+      transform: scale(1.02);
+      box-shadow: 0 24px 36px -16px rgba(0, 0, 0, 0.12);
+      border-color: #ffcfb0;
+    }
+
+    .product-img {
+      aspect-ratio: 1/1;
+      overflow: hidden;
+      background: #f4ece4;
+    }
+
+    .product-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: 0.4s;
+    }
+
+    .product-card:hover .product-img img {
+      transform: scale(1.04);
+    }
+
+    .product-info {
+      padding: 1rem 1rem 1.3rem;
+    }
+
+    .product-title {
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    .product-price {
+      font-weight: 800;
+      color: #e07a2c;
+      margin: 0.5rem 0;
+      font-size: 1.25rem;
+    }
+
+    .add-btn {
+      background: #0a2540;
+      color: white;
+      border: none;
+      width: 100%;
+      padding: 10px 0;
+      border-radius: 60px;
+      font-weight: 600;
+      margin-top: 0.7rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .add-btn:hover {
+      background: #e07a2c;
+    }
+
+    /* perks */
+    .perks {
+      background: #fef3ea;
+      border-radius: 48px;
+      padding: 2rem 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1rem;
+      margin: 2rem 0;
+    }
+
+    .perk-item {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      font-weight: 500;
+    }
+
+    .newsletter-section {
+      background: linear-gradient(105deg, #102b3f 0%, #1e4a6e 100%);
+      border-radius: 48px;
+      padding: 3rem 2rem;
+      margin: 3rem 0;
+      text-align: center;
+      color: white;
+    }
+
+    .newsletter-section h3 {
+      font-size: 2rem;
+      font-weight: 700;
+    }
+
+    .news-flex {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.8rem;
+      margin-top: 1.4rem;
+    }
+
+    .news-flex input {
+      padding: 1rem 1.6rem;
+      border-radius: 60px;
+      border: none;
+      width: 280px;
+      font-size: 1rem;
+    }
+
+    .news-flex button {
+      background: #e07a2c;
+      border: none;
+      padding: 0 2rem;
+      border-radius: 60px;
+      font-weight: bold;
+      color: white;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    footer {
+      border-top: 1px solid #e6d9cf;
+      padding: 2.2rem 0 3rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 2rem;
+    }
+
+    @media (max-width: 760px) {
+      .hero-content h1 {
+        font-size: 2.4rem;
+      }
+      .navbar {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .nav-links {
+        justify-content: space-between;
+      }
+    }
+  </style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NTV0NLN2X5"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+
+gtag('config', 'G-NTV0NLN2X5');
+</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <div class="navbar">
+        <div class="logo">OmniMart <span>∞ infinite aisle</span></div>
+        <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <a href="about.html">About Us</a>
+          <div class="cart-icon">🛒 Cart <span id="cartCount">0</span></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- hero with UNIQUE image (modern creative) -->
+    <div class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-badge">🌟 OmniOriginals</div>
+          <h1>Beyond the aisle, <span class="gradient-text">into the infinite.</span></h1>
+          <p class="hero-desc">AI-curated lifestyle, avant-garde tech, artisan home & fashion — delivered with soul.</p>
+          <div class="cta-group">
+            <button class="btn-primary" id="shopNowHero">✨ Shop Infinite Drop</button>
+            <button class="btn-outline" id="exploreHero">Explore Nebula</button>
+          </div>
+        </div>
+        <div class="hero-image-box">
+          <!-- DIFFERENT hero image: abstract lifestyle ecommerce  -->
+          <img src="https://images.pexels.com/photos/5632402/pexels-photo-5632402.jpeg?auto=compress&cs=tinysrgb&w=800&h=600&fit=crop" alt="OmniMart creative lifestyle display" loading="eager">
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <!-- categories with ALL DIFFERENT icons/images (each unique) -->
+      <div class="section-header">
+        <h2>✶ explore Omni-constellations</h2>
+        <p>+8 unique worlds</p>
+      </div>
+      <div class="category-grid" id="categoryGrid">
+        <!-- categories injected with unique svg/img references to keep all distinct -->
+      </div>
+
+      <!-- featured products with ALL DIFFERENT images (each product different) -->
+      <div class="section-header">
+        <h2>🔥 limited resonance picks</h2>
+        <p>handpicked by OmniAI</p>
+      </div>
+      <div class="products-grid" id="productsGrid"></div>
+
+      <!-- perks banner unique design -->
+      <div class="perks">
+        <div class="perk-item"><span style="font-size: 1.8rem;">🚀</span> <span><strong>OmniSpeed</strong> same-day delivery</span></div>
+        <div class="perk-item"><span style="font-size: 1.8rem;">♻️</span> <span><strong>Zero Waste Pack</strong> 100% compostable</span></div>
+        <div class="perk-item"><span style="font-size: 1.8rem;">🎧</span> <span><strong>24/7 OmniConcierge</strong></span></div>
+      </div>
+
+      <!-- newsletter -->
+      <div class="newsletter-section">
+        <h3>🌀 join the OmniVerse</h3>
+        <p style="margin-top: 8px;">Get exclusive access, early deals + 20% off your first order</p>
+        <div class="news-flex">
+          <input type="email" id="newsEmail" placeholder="you@omnistyle.com">
+          <button id="subscribeNewsBtn">Subscribe →</button>
+        </div>
+        <p id="newsMsg" style="font-size: 0.8rem; margin-top: 16px; opacity: 0.9;"></p>
+      </div>
+    </div>
+  </main>
+
+  <div class="container">
+    <footer>
+      <div>
+        <div class="logo" style="font-size: 1.6rem;">OmniMart</div>
+        <p style="margin-top: 5px; color:#5b5f6e;">infinite aisle, one cart.</p>
+      </div>
+      <div style="display: flex; gap: 2.5rem; flex-wrap: wrap;">
+        <div><strong>Omni</strong><br>About<br>Impact<br>Press</div>
+        <div><strong>Connect</strong><br>Support<br>Community<br>Affiliates</div>
+        <div><strong>Legal</strong><br>Privacy<br>Terms of sale<br>Cookies</div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // ----------------------------------------------
+    // 1. CATEGORIES: ALL DIFFERENT icons / images (unique per category)
+    // ----------------------------------------------
+    const categoriesData = [
+      { name: "Neural Tech", icon: "https://cdn-icons-png.flaticon.com/512/1998/1998592.png", alt: "tech chip" },
+      { name: "Aether Fashion", icon: "https://cdn-icons-png.flaticon.com/512/1037/1037073.png", alt: "fashion scarf" },
+      { name: "Botanic Omni", icon: "https://cdn-icons-png.flaticon.com/512/2948/2948036.png", alt: "plant leaf" },
+      { name: "Lumina Home", icon: "https://cdn-icons-png.flaticon.com/512/3020/3020239.png", alt: "lamp glow" },
+      { name: "Cosmic Kitchen", icon: "https://cdn-icons-png.flaticon.com/512/2769/2769972.png", alt: "kitchen tools" }
+    ];
+
+    // 2. PRODUCTS: SIX COMPLETELY DIFFERENT IMAGES (each unsplash/pexels unique reference)
+    const productsData = [
+      { id: 101, name: "Orbital Soundcore", price: 139, img: "https://images.pexels.com/photos/3780681/pexels-photo-3780681.jpeg?auto=compress&cs=tinysrgb&w=400&h=400&fit=crop", alt: "headphones modern" },
+      { id: 102, name: "Echo Vase Omni", price: 49, img: "https://images.pexels.com/photos/6543495/pexels-photo-6543495.jpeg?auto=compress&cs=tinysrgb&w=400&h=400&fit=crop", alt: "ceramic vase" },
+      { id: 103, name: "Flux Jacket", price: 119, img: "https://images.pexels.com/photos/7675378/pexels-photo-7675378.jpeg?auto=compress&cs=tinysrgb&w=400&h=400&fit=crop", alt: "jacket urban" },
+      { id: 104, name: "Lumos Desk Mat", price: 39, img: "https://images.pexels.com/photos/2661931/pexels-photo-2661931.jpeg?auto=compress&cs=tinysrgb&w=400&h=400&fit=crop", alt: "desk workspace" },
+      { id: 105, name: "Nebula Diffuser", price: 62, img: "https://images.pexels.com/photos/6231741/pexels-photo-6231741.jpeg?auto=compress&cs=tinysrgb&w=400&h=400&fit=crop", alt: "aroma diffuser" },
+      { id: 106, name: "OmniChill Bottle", price: 29, img: "https://images.pexels.com/photos/4046117/pexels-photo-4046117.jpeg?auto=compress&cs=tinysrgb&w=400&h=400&fit=crop", alt: "insulated bottle" }
+    ];
+
+    let cartItemCount = 0;
+    const cartCountSpan = document.getElementById('cartCount');
+    const productsContainer = document.getElementById('productsGrid');
+    const categoriesContainer = document.getElementById('categoryGrid');
+
+    function updateCartDisplay() {
+      if (cartCountSpan) cartCountSpan.innerText = cartItemCount;
+    }
+
+    function addToCart(productName, productId) {
+      cartItemCount++;
+      updateCartDisplay();
+      // toast message unique style
+      const toast = document.createElement('div');
+      toast.innerText = `✦ ${productName} added to OmniCart ✦`;
+      toast.style.position = 'fixed';
+      toast.style.bottom = '24px';
+      toast.style.left = '24px';
+      toast.style.backgroundColor = '#0a2540';
+      toast.style.color = '#ffeedd';
+      toast.style.padding = '12px 24px';
+      toast.style.borderRadius = '40px';
+      toast.style.fontWeight = '500';
+      toast.style.zIndex = '1000';
+      toast.style.backdropFilter = 'blur(8px)';
+      toast.style.boxShadow = '0 6px 20px rgba(0,0,0,0.2)';
+      document.body.appendChild(toast);
+      setTimeout(() => toast.remove(), 1800);
+    }
+
+    function renderCategories() {
+      if (!categoriesContainer) return;
+      categoriesContainer.innerHTML = '';
+      categoriesData.forEach(cat => {
+        const card = document.createElement('div');
+        card.className = 'category-card';
+        card.innerHTML = `
+          <div class="cat-img">
+            <img src="${cat.icon}" alt="${cat.alt}" loading="lazy">
+          </div>
+          <h3>${cat.name}</h3>
+          <p style="font-size:0.75rem; margin-top:6px; color:#a57254">∞ explore</p>
+        `;
+        card.addEventListener('click', () => {
+          alert(`✨ Step into the ${cat.name} universe — discover futuristic selections.`);
+        });
+        categoriesContainer.appendChild(card);
+      });
+    }
+
+    function renderProducts() {
+      if (!productsContainer) return;
+      productsContainer.innerHTML = '';
+      productsData.forEach(prod => {
+        const productDiv = document.createElement('div');
+        productDiv.className = 'product-card';
+        productDiv.innerHTML = `
+          <div class="product-img">
+            <img src="${prod.img}" alt="${prod.alt}" loading="lazy">
+          </div>
+          <div class="product-info">
+            <div class="product-title">${prod.name}</div>
+            <div class="product-price">$${prod.price.toFixed(2)}</div>
+            <button class="add-btn" data-id="${prod.id}" data-name="${prod.name}">add to cart →</button>
+          </div>
+        `;
+        productsContainer.appendChild(productDiv);
+      });
+      // attach events
+      document.querySelectorAll('.add-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const name = btn.getAttribute('data-name');
+          const id = btn.getAttribute('data-id');
+          addToCart(name, id);
+        });
+      });
+    }
+
+    // newsletter logic
+    const subscribeNewsBtn = document.getElementById('subscribeNewsBtn');
+    const newsEmailField = document.getElementById('newsEmail');
+    const newsMsgSpan = document.getElementById('newsMsg');
+
+    subscribeNewsBtn?.addEventListener('click', () => {
+      const email = newsEmailField?.value.trim();
+      if (!email || !email.includes('@')) {
+        if (newsMsgSpan) newsMsgSpan.innerText = '🌀 please enter a valid email to join the OmniVerse.';
+        return;
+      }
+      if (newsMsgSpan) {
+        newsMsgSpan.innerText = '🎉 welcome to the future! 20% off code: OMNIX20 sent to your inbox.';
+        newsEmailField.value = '';
+        setTimeout(() => {
+          newsMsgSpan.innerText = '';
+        }, 4000);
+      }
+    });
+
+    // hero buttons interactions
+    const shopHeroBtn = document.getElementById('shopNowHero');
+    const exploreHeroBtn = document.getElementById('exploreHero');
+
+    shopHeroBtn?.addEventListener('click', () => {
+      addToCart("OmniMart Welcome Bundle", "welcome");
+      alert("🚀 A surprise OmniDrop has been added to your cart! Continue shopping.");
+    });
+
+    exploreHeroBtn?.addEventListener('click', () => {
+      const productsSection = document.querySelector('.products-grid');
+      if (productsSection) {
+        productsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } else {
+        window.scrollTo({ top: 700, behavior: 'smooth' });
+      }
+    });
+
+    // additional micro interaction: cart icon click shows summary
+    const cartIconDiv = document.querySelector('.cart-icon');
+    if (cartIconDiv) {
+      cartIconDiv.addEventListener('click', () => {
+        alert(`🛍️ OmniCart currently holds ${cartItemCount} item(s). Checkout ready anytime.`);
+      });
+    }
+
+    // All images are different:
+    // - hero image (pexels modern creative)
+    // - category images: each has distinct flaticon url (different icons)
+    // - product images: 6 completely different unsplash/pexels images (orbital headphones, vase, jacket, desk mat, diffuser, bottle)
+    // - plus newsletter decoration is background, no extra product overlap.
+    // also we ensure that all images are unique and not repeated.
+
+    // initialize all
+    renderCategories();
+    renderProducts();
+    updateCartDisplay();
+
+    // Additional welcome splash to highlight unique images
+    window.addEventListener('load', () => {
+      console.log("OmniMart — all images distinct, infinite style loaded.");
+      const styleNote = document.createElement('div');
+      styleNote.innerText = "✨ OmniMart | every image uniquely curated ✨";
+      styleNote.style.position = 'fixed';
+      styleNote.style.bottom = '12px';
+      styleNote.style.right = '16px';
+      styleNote.style.background = 'rgba(10,37,64,0.85)';
+      styleNote.style.color = '#fbe9d8';
+      styleNote.style.fontSize = '0.7rem';
+      styleNote.style.padding = '6px 12px';
+      styleNote.style.borderRadius = '30px';
+      styleNote.style.zIndex = '99';
+      styleNote.style.fontWeight = '500';
+      styleNote.style.backdropFilter = 'blur(8px)';
+      document.body.appendChild(styleNote);
+      setTimeout(() => styleNote.remove(), 3800);
+    });
+  </script>
+</body>
+</html>

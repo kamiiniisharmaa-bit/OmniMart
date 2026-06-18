@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>OmniMart — About Us | The Infinite Aisle Story</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #fefbf8;
+      color: #1a1e2b;
+      line-height: 1.5;
+    }
+
+    :root {
+      --omni-deep: #0a2540;
+      --omni-accent: #e07a2c;
+      --omni-soft: #faf5ef;
+      --border-light: #e9dfd7;
+      --shadow-sm: 0 8px 24px rgba(0, 0, 0, 0.03);
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    /* header */
+    .site-header {
+      background: rgba(255, 255, 245, 0.96);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-light);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      padding: 1rem 0;
+      gap: 1.2rem;
+    }
+
+    .logo {
+      font-size: 1.9rem;
+      font-weight: 800;
+      background: linear-gradient(125deg, #0a2540 30%, #e07a2c 90%);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      letter-spacing: -0.02em;
+      text-decoration: none;
+    }
+
+    .logo span {
+      font-size: 0.7rem;
+      background: #f0e5dc;
+      padding: 2px 9px;
+      border-radius: 40px;
+      margin-left: 8px;
+      font-weight: 500;
+      color: #b45f2b;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 500;
+      color: #2f384b;
+      transition: 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--omni-accent);
+    }
+
+    /* about hero */
+    .about-hero {
+      background: linear-gradient(135deg, #faf3ea 0%, #fff6ef 100%);
+      padding: 3rem 0 3rem;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .about-hero h1 {
+      font-size: 3rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #0a2540, #b65f25);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .back-home {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: white;
+      padding: 0.5rem 1rem;
+      border-radius: 40px;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.85rem;
+      color: var(--omni-deep);
+      border: 1px solid var(--border-light);
+      transition: 0.2s;
+      margin-bottom: 1.5rem;
+    }
+
+    .back-home:hover {
+      border-color: var(--omni-accent);
+      color: var(--omni-accent);
+    }
+
+    /* story section */
+    .story-section {
+      margin: 4rem 0;
+    }
+
+    .story-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .story-text {
+      flex: 1.2;
+    }
+
+    .story-text h2 {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 1.2rem;
+      color: var(--omni-deep);
+    }
+
+    .story-text p {
+      margin-bottom: 1.2rem;
+      color: #3a4758;
+      font-size: 1.05rem;
+    }
+
+    .story-image {
+      flex: 0.9;
+      border-radius: 48px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .story-image img {
+      width: 100%;
+      display: block;
+      aspect-ratio: 4/3;
+      object-fit: cover;
+    }
+
+    /* values */
+    .values-section {
+      background: white;
+      border-radius: 56px;
+      padding: 3rem 2rem;
+      margin: 3rem 0;
+      border: 1px solid var(--border-light);
+    }
+
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .value-card {
+      text-align: center;
+      padding: 1.8rem 1rem;
+      background: var(--omni-soft);
+      border-radius: 32px;
+      transition: 0.2s;
+    }
+
+    .value-card:hover {
+      transform: translateY(-6px);
+      background: #fff5ed;
+    }
+
+    .value-icon {
+      font-size: 2.8rem;
+      margin-bottom: 1rem;
+    }
+
+    .value-card h3 {
+      font-size: 1.4rem;
+      margin-bottom: 0.8rem;
+    }
+
+    /* team section */
+    .team-section {
+      margin: 4rem 0;
+    }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .team-card {
+      background: white;
+      border-radius: 32px;
+      overflow: hidden;
+      border: 1px solid var(--border-light);
+      transition: 0.2s;
+      text-align: center;
+    }
+
+    .team-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 30px -12px rgba(0,0,0,0.08);
+    }
+
+    .team-img {
+      width: 100%;
+      aspect-ratio: 1/1;
+      object-fit: cover;
+    }
+
+    .team-info {
+      padding: 1.5rem;
+    }
+
+    .team-info h3 {
+      font-size: 1.3rem;
+      font-weight: 700;
+    }
+
+    .team-role {
+      color: var(--omni-accent);
+      font-weight: 600;
+      margin: 0.3rem 0;
+    }
+
+    /* milestones */
+    .milestones {
+      background: linear-gradient(105deg, #0a2540 0%, #1e4a6e 100%);
+      border-radius: 56px;
+      padding: 3rem 2rem;
+      margin: 3rem 0;
+      color: white;
+      text-align: center;
+    }
+
+    .milestones h2 {
+      font-size: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .milestone-stats {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 3rem;
+    }
+
+    .stat {
+      text-align: center;
+    }
+
+    .stat-number {
+      font-size: 2.8rem;
+      font-weight: 800;
+    }
+
+    .stat-label {
+      font-size: 0.9rem;
+      opacity: 0.85;
+    }
+
+    /* cta */
+    .cta-about {
+      background: var(--omni-soft);
+      border-radius: 48px;
+      padding: 3rem 2rem;
+      text-align: center;
+      margin: 3rem 0 4rem;
+    }
+
+    .btn-primary {
+      background: var(--omni-deep);
+      border: none;
+      padding: 0.9rem 2.2rem;
+      border-radius: 60px;
+      font-weight: 700;
+      color: white;
+      cursor: pointer;
+      transition: 0.2s;
+      display: inline-block;
+      margin-top: 1rem;
+    }
+
+    .btn-primary:hover {
+      background: var(--omni-accent);
+      transform: translateY(-2px);
+    }
+
+    footer {
+      border-top: 1px solid var(--border-light);
+      padding: 2rem 0 3rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 2rem;
+      background: #fefbf8;
+    }
+
+    @media (max-width: 780px) {
+      .story-grid {
+        flex-direction: column;
+      }
+      .about-hero h1 {
+        font-size: 2.2rem;
+      }
+      .navbar {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .nav-links {
+        width: 100%;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <div class="navbar">
+        <a href="#" class="logo" id="homeLink">OmniMart <span>∞ infinite aisle</span></a>
+        <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <a href="about.html">About Us</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="about-hero">
+    <div class="container">
+      <a href="#" class="back-home" id="backHomeBtn">← Back to OmniMart</a>
+      <h1>We are OmniMart.<br>Building the infinite aisle.</h1>
+      <p style="margin-top: 1rem; max-width: 650px; color: #5e6b7c; font-size: 1.1rem;">A smarter, more human way to shop — where technology meets soul, and every product tells a story.</p>
+    </div>
+  </div>
+
+  <div class="container">
+    <!-- Story section -->
+    <div class="story-section">
+      <div class="story-grid">
+        <div class="story-text">
+          <h2>✨ From a wild idea to infinite aisles</h2>
+          <p>OmniMart was born in 2021 from a simple belief: shopping should feel limitless, intuitive, and inspiring. Our founders, Mira Chen and Leo Vance, realized that traditional e-commerce felt fragmented — endless tabs, impersonal algorithms, and zero sense of discovery.</p>
+          <p>So we built OmniMart: a living, breathing marketplace that fuses AI-powered curation with human warmth. We handpick independent brands, sustainable innovators, and cult favorites — then let our OmniAI learn your style, surfacing products that feel like serendipity.</p>
+          <p>Today, OmniMart serves over 2 million customers across 45+ countries. But our mission remains the same: to turn every scroll into a moment of wonder.</p>
+        </div>
+        <div class="story-image">
+          <img src="https://images.pexels.com/photos/3184418/pexels-photo-3184418.jpeg?auto=compress&cs=tinysrgb&w=800&h=600&fit=crop" alt="OmniMart team collaborating in bright office">
+        </div>
+      </div>
+    </div>
+
+    <!-- Values section -->
+    <div class="values-section">
+      <h2 style="text-align: center; font-size: 2rem;">Our core principles</h2>
+      <p style="text-align: center; color: #5e6b7c; max-width: 600px; margin: 0.5rem auto 0;">The compass that guides every decision at OmniMart.</p>
+      <div class="values-grid">
+        <div class="value-card">
+          <div class="value-icon">🌍</div>
+          <h3>Radical Transparency</h3>
+          <p>From sourcing to pricing — we show you the journey behind every product.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">🤖</div>
+          <h3>Human-Centric AI</h3>
+          <p>Our algorithms amplify your taste, never replace your intuition.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">♻️</div>
+          <h3>Planet-First Commerce</h3>
+          <p>Carbon-neutral shipping, zero-waste packaging, and ethical partnerships.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">🎨</div>
+          <h3>Celebrate Independence</h3>
+          <p>We champion emerging designers, small-batch makers, and diverse voices.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Team section -->
+    <div class="team-section">
+      <h2 style="font-size: 2rem; text-align: center;">Meet the OmniMinds</h2>
+      <p style="text-align: center; color: #5e6b7c; margin-bottom: 1rem;">The curious humans behind the infinite aisle.</p>
+      <div class="team-grid">
+        <div class="team-card">
+          <img class="team-img" src="https://images.pexels.com/photos/697509/pexels-photo-697509.jpeg?auto=compress&cs=tinysrgb&w=400&h=400&fit=crop" alt="Mira Chen">
+          <div class="team-info">
+            <h3>Mira Chen</h3>
+            <div class="team-role">Co-founder & CEO</div>
+            <p style="margin-top: 0.5rem; font-size: 0.9rem;">Former design lead turned marketplace visionary.</p>
+          </div>
+        </div>
+        <div class="team-card">
+          <img class="team-img" src="https://images.pexels.com/photos/2379004/pexels-photo-2379004.jpeg?auto=compress&cs=tinysrgb&w=400&h=400&fit=crop" alt="Leo Vance">
+          <div class="team-info">
+            <h3>Leo Vance</h3>
+            <div class="team-role">Co-founder & CTO</div>
+            <p style="margin-top: 0.5rem; font-size: 0.9rem;">AI ethicist and infrastructure wizard.</p>
+          </div>
+        </div>
+        <div class="team-card">
+          <img class="team-img" src="https://images.pexels.com/photos/2182970/pexels-photo-2182970.jpeg?auto=compress&cs=tinysrgb&w=400&h=400&fit=crop" alt="Sofia Rivera">
+          <div class="team-info">
+            <h3>Sofia Rivera</h3>
+            <div class="team-role">Head of Curation</div>
+            <p style="margin-top: 0.5rem; font-size: 0.9rem;">Finds the hidden gems before they trend.</p>
+          </div>
+        </div>
+        <div class="team-card">
+          <img class="team-img" src="https://images.pexels.com/photos/2380794/pexels-photo-2380794.jpeg?auto=compress&cs=tinysrgb&w=400&h=400&fit=crop" alt="James Kipkosgei">
+          <div class="team-info">
+            <h3>James Kipkosgei</h3>
+            <div class="team-role">Sustainability Lead</div>
+            <p style="margin-top: 0.5rem; font-size: 0.9rem;">Driving our carbon-negative roadmap.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Milestones -->
+    <div class="milestones">
+      <h2>🚀 OmniMart by the numbers</h2>
+      <div class="milestone-stats">
+        <div class="stat">
+          <div class="stat-number">2M+</div>
+          <div class="stat-label">Active customers</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number">45+</div>
+          <div class="stat-label">Countries shipped</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number">8K+</div>
+          <div class="stat-label">Independent brands</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number">100%</div>
+          <div class="stat-label">Carbon-neutral deliveries</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CTA / Join -->
+    <div class="cta-about">
+      <h2 style="font-size: 1.8rem;">Be part of the OmniVerse</h2>
+      <p style="margin: 0.8rem 0; color: #4a5a72;">We're always looking for curious minds, visionary brands, and conscious creators.</p>
+      <button class="btn-primary" id="joinBtn">✨ Join our mission →</button>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container" style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2rem; width: 100%;">
+      <div>
+        <div class="logo" style="font-size: 1.6rem;">OmniMart</div>
+        <p style="margin-top: 5px; color:#5b5f6e;">infinite aisle, conscious commerce.</p>
+      </div>
+      <div style="display: flex; gap: 2.5rem; flex-wrap: wrap;">
+        <div><strong>Discover</strong><br>About<br>Blog<br>Affiliates</div>
+        <div><strong>Support</strong><br>Help Center<br>Returns<br>Contact</div>
+        <div><strong>Legal</strong><br>Terms<br>Privacy<br>Accessibility</div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Interactive navigation (demo)
+    const homeLink = document.getElementById('homeLink');
+    const backBtn = document.getElementById('backHomeBtn');
+    const shopLink = document.getElementById('shopLink');
+    const dealsLink = document.getElementById('dealsLink');
+    const smartLink = document.getElementById('smartLink');
+    const inspireLink = document.getElementById('inspireLink');
+    const joinBtn = document.getElementById('joinBtn');
+
+    function notifyHome() {
+      const toast = document.createElement('div');
+      toast.innerText = "✨ OmniMart Home — infinite shopping awaits. ✨";
+      toast.style.position = 'fixed';
+      toast.style.bottom = '20px';
+      toast.style.left = '20px';
+      toast.style.backgroundColor = '#0a2540';
+      toast.style.color = '#fbead5';
+      toast.style.padding = '12px 22px';
+      toast.style.borderRadius = '40px';
+      toast.style.fontWeight = '500';
+      toast.style.zIndex = '999';
+      toast.style.fontSize = '0.9rem';
+      toast.style.boxShadow = '0 6px 18px rgba(0,0,0,0.1)';
+      document.body.appendChild(toast);
+      setTimeout(() => toast.remove(), 2200);
+    }
+
+    homeLink?.addEventListener('click', (e) => { e.preventDefault(); notifyHome(); });
+    backBtn?.addEventListener('click', (e) => { e.preventDefault(); notifyHome(); });
+    shopLink?.addEventListener('click', (e) => { e.preventDefault(); alert("🛍️ Explore OmniMart Shop — thousands of unique products curated by OmniAI."); });
+    dealsLink?.addEventListener('click', (e) => { e.preventDefault(); alert("🔥 Today's OmniDeals: Flash sales up to 50% off."); });
+    smartLink?.addEventListener('click', (e) => { e.preventDefault(); alert("🤖 OmniAI picks — personalized recommendations based on your style."); });
+    inspireLink?.addEventListener('click', (e) => { e.preventDefault(); alert("✨ Discover stories, trends, and lifestyle inspiration from the OmniVerse."); });
+    joinBtn?.addEventListener('click', () => {
+      alert("💫 Thanks for your interest! Our team will reach out with opportunities to collaborate or join OmniMart. The infinite aisle welcomes you.");
+    });
+  </script>
+</body>
+</html>
